@@ -1,0 +1,28 @@
+# مثال 190403 — جملة: ناخد الكلمات المتماثلة، نطبّق أول حرفين، ونطلع عكس الترتيب (نسخة بقيم مختلفة)
+# words filter pal, map two, reduce revorder
+# Demonstrates: معالجة الجمل كلمة كلمة
+#
+# Run:  python apl.py examples/019/190403-words-pal-two-revorder.apl
+
+# نقسم الجملة لكلمات
+# نفلتر ونحوّل ونجمع
+
+دالة تأكد_يساوي(فعلي, متوقع, اسم):
+  لو فعلي != متوقع:
+    اطبع "فشل:", اسم
+    اطبع "  متوقع:", متوقع
+    اطبع "  فعلي:", فعلي
+    قياسي_نظام_اخرج(1)
+  اطبع "ناجح:", اسم
+
+دالة ف(s):
+  r = []
+  لكل w في s.تقسيم():
+    لو w == w[::-1]:
+      r.أضف(w[:2])
+  ارجع r[::-1]
+تأكد_يساوي(ف(""), [], "حالة 1")
+تأكد_يساوي(ف("window rocket"), [], "حالة 2")
+تأكد_يساوي(ف("apple kayak forest window purple radar"), ["ra", "ka"], "حالة 3")
+تأكد_يساوي(ف("window market item cloud cloud eye purple rocket"), ["ey"], "حالة 4")
+تأكد_يساوي(ف("fox quick forest lazy night garden fox banana"), [], "حالة 5")

@@ -1,0 +1,28 @@
+# مثال 191853 — جملة: ناخد الكلمات اللي فيها أكتر من حرف متحرك، نطبّق التحويل لكبير، ونطلع الترتيب الأبجدي العكسي (نسخة بقيم مختلفة)
+# words filter manyv, map upper, reduce desc
+# Demonstrates: معالجة الجمل كلمة كلمة
+#
+# Run:  python apl.py examples/019/191853-words-manyv-upper-desc.apl
+
+# نقسم الجملة لكلمات
+# نفلتر ونحوّل ونجمع
+
+دالة تأكد_يساوي(فعلي, متوقع, اسم):
+  لو فعلي != متوقع:
+    اطبع "فشل:", اسم
+    اطبع "  متوقع:", متوقع
+    اطبع "  فعلي:", فعلي
+    قياسي_نظام_اخرج(1)
+  اطبع "ناجح:", اسم
+
+دالة ف(s):
+  r = []
+  لكل w في s.تقسيم():
+    لو طول([c لكل c في w لو c في "aeiou"]) > 1:
+      r.أضف(w.علوي())
+  ارجع sorted(r, reverse=صواب)
+تأكد_يساوي(ف(""), [], "حالة 1")
+تأكد_يساوي(ف("data loop"), ["LOOP", "DATA"], "حالة 2")
+تأكد_يساوي(ف("brown code orange light moon"), ["ORANGE", "MOON", "CODE"], "حالة 3")
+تأكد_يساوي(ف("dog river planet kayak banana noon tent item"), ["RIVER", "PLANET", "NOON", "KAYAK", "ITEM", "BANANA"], "حالة 4")
+تأكد_يساوي(ف("tree apple forest tent summer eye ocean list"), ["TREE", "SUMMER", "OCEAN", "FOREST", "EYE", "APPLE"], "حالة 5")
