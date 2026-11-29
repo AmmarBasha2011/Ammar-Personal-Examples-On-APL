@@ -1,0 +1,28 @@
+# مثال 453743 — جملة: ناخد الكلمات اللي تبدأ قبل m، نطبّق حروف الكلمة مرتبة، ونطلع الترتيب الأبجدي (نسخة بقيم مختلفة)
+# words filter early, map sortw, reduce sorted
+# Demonstrates: معالجة الجمل كلمة كلمة
+#
+# Run:  python apl.py examples/045/453743-words-early-sortw-sorted.apl
+
+# نقسم الجملة لكلمات
+# نفلتر ونحوّل ونجمع
+
+دالة تأكد_يساوي(فعلي, متوقع, اسم):
+  لو فعلي != متوقع:
+    اطبع "فشل:", اسم
+    اطبع "  متوقع:", متوقع
+    اطبع "  فعلي:", فعلي
+    قياسي_نظام_اخرج(1)
+  اطبع "ناجح:", اسم
+
+دالة ف(s):
+  r = []
+  لكل w في s.تقسيم():
+    لو w[0] < "m":
+      r.أضف("".ضم(sorted(w)))
+  ارجع sorted(r)
+تأكد_يساوي(ف(""), [], "حالة 1")
+تأكد_يساوي(ف("star garden banana"), ["aaabnn", "adegnr"], "حالة 2")
+تأكد_يساوي(ف("the ocean silver cloud"), ["cdlou"], "حالة 3")
+تأكد_يساوي(ف("tent data list pencil level code dog brown"), ["aadt", "bnorw", "cdeo", "dgo", "eellv", "ilst"], "حالة 4")
+تأكد_يساوي(ف("ocean tree tent radar silver banana bridge"), ["aaabnn", "bdegir"], "حالة 5")
