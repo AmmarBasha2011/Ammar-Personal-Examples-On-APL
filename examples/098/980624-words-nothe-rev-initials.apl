@@ -1,0 +1,28 @@
+# مثال 980624 — جملة: ناخد الكلمات غير the، نطبّق عكس الكلمة، ونطلع الحروف الأولى مدموجة (نسخة بقيم مختلفة)
+# words filter nothe, map rev, reduce initials
+# Demonstrates: معالجة الجمل كلمة كلمة
+#
+# Run:  python apl.py examples/098/980624-words-nothe-rev-initials.apl
+
+# نقسم الجملة لكلمات
+# نفلتر ونحوّل ونجمع
+
+دالة تأكد_يساوي(فعلي, متوقع, اسم):
+  لو فعلي != متوقع:
+    اطبع "فشل:", اسم
+    اطبع "  متوقع:", متوقع
+    اطبع "  فعلي:", فعلي
+    قياسي_نظام_اخرج(1)
+  اطبع "ناجح:", اسم
+
+دالة ف(s):
+  r = []
+  لكل w في s.تقسيم():
+    لو w != "the":
+      r.أضف(w[::-1])
+  ارجع "".ضم([y[0] لكل y في r])
+تأكد_يساوي(ف(""), "", "حالة 1")
+تأكد_يساوي(ف("bridge planet"), "et", "حالة 2")
+تأكد_يساوي(ف("jumps loop apple banana stone"), "speae", "حالة 3")
+تأكد_يساوي(ف("over planet over radar orange"), "rtrre", "حالة 4")
+تأكد_يساوي(ف("yellow radar jumps brown summer jumps rocket pencil radar"), "wrsnrstlr", "حالة 5")
